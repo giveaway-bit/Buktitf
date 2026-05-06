@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk BRImo Simulator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+        body {
+            background-color: #d1e3f0;
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Container Struk */
+        .receipt-container {
+            width: 380px;
+            background-color: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header Biru */
+        .header-blue {
+            background-color: #1a88d9;
+            height: 70px;
+            width: 100%;
+        }
+
+        .receipt-body {
+            padding: 25px;
+            margin-top: -35px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        /* Logo BRImo */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo-bri { color: #00529c; font-weight: 800; font-size: 28px; letter-spacing: -1px; }
+        .logo-mo { color: #f27024; font-weight: 700; font-size: 24px; }
+        .status-text { font-size: 22px; font-weight: 700; color: #333; margin-top: 5px; }
+
+        /* Detail Styling */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.4;
+        }
+        .label { color: #666; flex: 1; }
+        .value { text-align: right; font-weight: 600; flex: 1.5; color: #222; }
+        
+        .divider {
+            border-top: 2px dashed #e0e0e0;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        /* Efek Lubang Kertas Samping */
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #d1e3f0;
+            border-radius: 50%;
+            top: -10px;
+        }
+        .divider::before { left: -36px; }
+        .divider::after { right: -36px; }
+
+        .nominal-text { font-size: 18px; font-weight: 700; color: #00529c; }
+        
+        /* Footer Struk */
+        .footer-receipt {
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        /* Panel Editor */
+        .editor-panel {
+            margin-top: 30px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .editor-panel h3 { margin-top: 0; font-size: 16px; color: #333; }
+        .editor-panel input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        
+        @media print {
+            .editor-panel { display: none; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="receipt-container" id="struk">
+        <div class="header-blue"></div>
+        <div class="receipt-body">
+            <div class="logo-section">
+                <div><span class="logo-bri">BRI</span><span class="logo-mo">mo</span></div>
+                <div class="status-text">Transaksi Berhasil</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Tanggal</div>
+                <div class="value" id="val-tanggal">2021-01-16 08:34:48 WIB</div>
+            </div>
+            <div class="row">
+                <div class="label">Nomor Referensi</div>
+                <div class="value">216585189836</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row">
+                <div class="label">Sumber Dana</div>
+                <div class="value">PENGIRIM<br><span style="font-weight:400; font-size:12px;">3274 **** **** 537</span></div>
+            </div>
+            <div class="row">
+                <div class="label">Jenis Transaksi</div>
+                <div class="value">Transfer Bank BRI</div>
+            </div>
+            <div class="row">
+                <div class="label">Bank Tujuan</div>
+                <div class="value">BANK BRI</div>
+            </div>
+            <div class="row">
+                <div class="label">Nomor Tujuan</div>
+                <div class="value" id="val-no-tujuan">530601034438533</div>
+            </div>
+            <div class="row">
+                <div class="label">Nama Tujuan</div>
+                <div class="value" id="val-nama-tujuan">CEPTARINA PELAWI</div>
+            </div>
+            <div class="row">
+                <div class="label">Keterangan</div>
+                <div class="value">Transfer</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row">
+                <div class="label">Nominal</div>
+                <div class="value" id="val-nominal">Rp5.000.000</div>
+            </div>
+            <div class="row">
+                <div class="label">Biaya Admin</div>
+                <div class="value">Rp0</div>
+            </div>
+
+            <div class="divider" style="border-style: solid; border-color: #eee;"></div>
+
+            <div class="row" style="align-items: center;">
+                <div class="label" style="font-weight: 700; font-size: 16px; color: #222;">Total</div>
+                <div class="value nominal-text" id="val-total">Rp5.000.000</div>
+            </div>
+        </div>
+        
+        <div class="footer-receipt">
+            © 2024 PT.Bank Rakyat Indonesia (Persero) Tbk.<br>
+            Terdaftar dan diawasi oleh Otoritas Jasa Keuangan.
+        </div>
+    </div>
+
+    <!-- Panel Pengaturan -->
+    <div class="editor-panel">
+        <h3>Pengaturan Data Struk:</h3>
+        <input type="text" id="input-nama" placeholder="Ubah Nama Tujuan" oninput="updateStruk()">
+        <input type="text" id="input-norek" placeholder="Ubah No Rekening Tujuan" oninput="updateStruk()">
+        <input type="number" id="input-nominal" placeholder="Ubah Nominal (Angka saja)" oninput="updateStruk()">
+        <p style="font-size: 11px; color: #888;">*Gunakan screenshot untuk menyimpan struk atau CTRL+P untuk PDF.</p>
+    </div>
+
+    <script>
+        function formatRupiah(angka) {
+            return "Rp" + new Intl.NumberFormat('id-ID').format(angka);
+        }
+
+        function updateStruk() {
+            const nama = document.getElementById('input-nama').value;
+            const norek = document.getElementById('input-norek').value;
+            const nominal = document.getElementById('input-nominal').value;
+
+            if(nama) document.getElementById('val-nama-tujuan').innerText = nama.toUpperCase();
+            if(norek) document.getElementById('val-no-tujuan').innerText = norek;
+            if(nominal) {
+                const formatted = formatRupiah(nominal);
+                document.getElementById('val-nominal').innerText = formatted;
+                document.getElementById('val-total').innerText = formatted;
+            }
+        }
+
+        function setJakartaTime() {
+            const options = { 
+                timeZone: 'Asia/Jakarta', 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit', 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: false 
+            };
+            
+            const now = new Date();
+            const formatter = new Intl.DateTimeFormat('id-ID', options).format(now);
+            
+            // Mengubah format dari DD/MM/YYYY ke YYYY-MM-DD
+            const parts = formatter.split(', ');
+            const dateParts = parts[0].split('/');
+            const formattedDate = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]} ${parts[1]} WIB`;
+            
+            document.getElementById('val-tanggal').innerText = formattedDate;
+        }
+
+        // Jalankan waktu jakarta saat load
+        window.onload = setJakartaTime;
+    </script>
+</body>
+</html>
